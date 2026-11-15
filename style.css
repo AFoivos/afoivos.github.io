@@ -487,6 +487,46 @@ main > .section-block + .section-block {
   font-weight: 700;
 }
 
+.visual-research {
+  display: grid;
+  place-items: center;
+  padding: 40px;
+}
+
+.research-flow {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  width: min(100%, 260px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.research-flow li {
+  position: relative;
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-strong);
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.research-flow li + li::before {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  content: "";
+  transform: translateX(-50%) rotate(45deg);
+}
+
 .plot-axis {
   position: absolute;
   background: var(--line-strong);
@@ -958,7 +998,8 @@ main > .section-block + .section-block {
   margin-bottom: 22px;
 }
 
-.code-card pre {
+.code-card pre,
+.quickstart-code {
   overflow-x: auto;
   margin: 16px 0 0;
   padding: 16px;
@@ -968,6 +1009,11 @@ main > .section-block + .section-block {
   color: var(--text-strong);
   font-size: 0.88rem;
   line-height: 1.55;
+}
+
+.quickstart-code {
+  min-width: 0;
+  margin: 0;
 }
 
 .table-card {

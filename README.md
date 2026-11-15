@@ -12,8 +12,8 @@ Currently working as a **Data Operations Specialist at Talis A.E.**, focused on 
 
 ## Featured Projects
 
-- [Systematic Trading Framework](https://github.com/AFoivos/systematic_trading_framework/tree/main)
-  Research-first systematic trading framework for quantitative finance, including modular feature engineering, models, experiments, backtesting, risk, signals, portfolio construction, monitoring, and execution layers.
+- [Systematic Trading Framework](https://github.com/AFoivos/systematic_trading_framework)
+  Installable Python library for financial time-series research. Its tools cover observation alignment, feature and target construction, walk-forward evaluation, execution simulation, and portfolio accounting.
 
 - [Bank Transaction Fraud Detection](https://github.com/AFoivos/Fraud-Detection/tree/main)
   End-to-end suspicious transaction detection pipeline using data cleaning, preprocessing, EDA, z-score anomaly flagging, Isolation Forest, and RandomForestClassifier.
@@ -38,11 +38,10 @@ Currently working as a **Data Operations Specialist at Talis A.E.**, focused on 
 ## Site Structure
 
 - `index.html` - main portfolio content
-- `systematic-trading-framework.html` - detailed project page with experiment plots and methodology notes
+- `systematic-trading-framework.html` - library overview, worked research example, and installation quickstart
 - `fraud-detection.html` - detailed project page with notebook workflow, EDA plots, model results, and data artifacts
 - `style.css` - responsive styling, theme tokens, project cards, layout rules
 - `script.js` - dark mode toggle, active navigation, minimal reveal-on-scroll behavior
-- `assets/systematic-trading-framework/` - selected report assets used by the Systematic Trading Framework detail page
 - `assets/fraud-detection/` - selected EDA and modeling assets used by the Fraud Detection detail page
 
 ## Local Development
