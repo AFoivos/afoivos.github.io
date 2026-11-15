@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="A reproducible, cost-aware, eleven-asset systematic trading strategy built and evaluated with a modular Python research framework."
+      content="An open-source Python library for financial time-series research, walk-forward evaluation, execution simulation, and portfolio risk."
     />
     <title>Systematic Trading Framework | Foivos Georgios Ampatzis</title>
     <link rel="stylesheet" href="style.css" />
@@ -23,11 +23,9 @@
           </button>
           <div class="nav-links" id="project-menu">
             <a href="#overview">Overview</a>
-            <a href="#results">Results</a>
-            <a href="#robustness">Robustness</a>
-            <a href="#diagnostics">Diagnostics</a>
-            <a href="#implementation">Implementation</a>
-            <a href="#contact">Contact</a>
+            <a href="#capabilities">Capabilities</a>
+            <a href="#worked-example">Worked Example</a>
+            <a href="#quickstart">Quickstart</a>
           </div>
         </div>
       </nav>
@@ -38,293 +36,116 @@
         <div class="container detail-hero-grid">
           <div class="reveal">
             <a class="back-link" href="index.html#projects">Back to projects</a>
-            <p class="eyebrow">Quant Research / Systematic Trading</p>
             <h1 id="project-title">Systematic Trading Framework</h1>
-            <p class="hero-title">Python | Multi-Asset | Backtesting | Risk</p>
+            <p class="hero-title">Python library for quantitative trading research</p>
             <p class="hero-tagline">
-              A reproducible, rules-based portfolio strategy that combines VWAP and
-              EMA root-mean-square crossovers with trend-regime and PPO momentum
-              filters across eleven markets.
+              Use <code>systematic_trading</code> to build a research workflow from market
+              observations to forecast evaluation and simulated execution. You choose
+              when each input becomes available, which observations can be used for
+              training, and how fills, trading costs, and portfolio weights are modeled.
             </p>
             <div class="hero-actions" aria-label="Project actions">
-              <a class="btn btn-primary" href="https://github.com/AFoivos/systematic_trading_framework/tree/main" target="_blank" rel="noreferrer">View Repository</a>
-              <a class="btn btn-secondary" href="#results">View Results</a>
-              <a class="btn btn-secondary" href="demo.html">Demo Notes</a>
+              <a class="btn btn-secondary" href="https://github.com/AFoivos/systematic_trading_framework" target="_blank" rel="noreferrer">View on GitHub</a>
+              <a class="btn btn-secondary" href="https://github.com/AFoivos/systematic_trading_framework/blob/main/DOCUMENTATION.md" target="_blank" rel="noreferrer">Read the Docs</a>
             </div>
           </div>
 
-          <aside class="hero-panel reveal" aria-label="Experiment summary">
-            <p class="panel-label">Latest Experiment</p>
+          <aside class="hero-panel reveal" aria-label="Library details">
+            <p class="panel-label">Python package</p>
             <div class="metric-row">
-              <span>Universe / Timeframe</span>
-              <strong>11 assets / 30-minute bars</strong>
+              <span>Import name</span>
+              <strong><code>systematic_trading</code></strong>
             </div>
             <div class="metric-row">
-              <span>Evaluation Window</span>
-              <strong>Jan 2020 – Jun 2026</strong>
+              <span>Supported Python versions</span>
+              <strong>3.11 and 3.12</strong>
             </div>
             <div class="metric-row">
-              <span>Strategy</span>
-              <strong>Rules-only, long-only</strong>
+              <span>Core dependencies</span>
+              <strong>NumPy and pandas</strong>
             </div>
             <div class="metric-row">
-              <span>Reproducibility</span>
-              <strong>Deterministic run, seed 7</strong>
+              <span>License</span>
+              <strong>MIT</strong>
             </div>
           </aside>
         </div>
       </section>
 
-      <section class="section-block" aria-labelledby="summary-title">
+      <section class="section-block" id="capabilities" aria-labelledby="capabilities-title">
+        <div class="container reveal">
+          <div class="section-heading">
+            <h2 id="capabilities-title">What you can build</h2>
+          </div>
+          <div class="process-grid">
+            <article class="process-card">
+              <h3>Prepare market data</h3>
+              <p>
+                Align observations by when they become available, inspect gaps, and
+                calculate features from bars, quotes, or order-book data.
+              </p>
+            </article>
+            <article class="process-card">
+              <h3>Define targets and test forecasts</h3>
+              <p>
+                Build forward returns or triple-barrier labels. Fit preprocessing and
+                models on each eligible training window and evaluate forecasts on later data.
+              </p>
+            </article>
+            <article class="process-card">
+              <h3>Simulate execution</h3>
+              <p>
+                Specify fill timing, bid and ask prices, commission, and slippage.
+                Replay supplied order-book events and estimate fills against displayed depth.
+              </p>
+            </article>
+            <article class="process-card">
+              <h3>Analyze portfolios and risk</h3>
+              <p>
+                Size exposures and apply weight constraints. Calculate turnover, gross
+                and net returns, drawdown, and tail risk.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" id="worked-example" aria-labelledby="example-title">
         <div class="container two-column reveal">
           <div class="section-heading compact">
-            <p class="eyebrow">Project Summary</p>
-            <h2 id="summary-title">From signal research to portfolio-level validation.</h2>
+            <h2 id="example-title">Worked Example</h2>
+            <p>Forecast the return over the next three hourly bars using synthetic prices.</p>
           </div>
           <div class="text-panel">
             <p>
-              This experiment is a deterministic, rules-only strategy rather than a
-              trained model. A long candidate requires an asset-specific VWAP RMS
-              crossover above an EMA RMS, a bullish medium-versus-slow EMA regime,
-              and positive PPO momentum. Entries are evaluated at the next bar open.
+              In the first fold, the target for bar 56 is known at the close of bar 59,
+              before the test starts at bar 60. Bar 57 is excluded from training
+              because its target needs the close of bar 60.
             </p>
             <p>
-              The portfolio-barrier engine applies asset-specific ATR profit and stop
-              barriers, 0.25% risk per trade, a maximum of three concurrent positions,
-              asset-group concentration limits, and explicit transaction costs and
-              slippage. Results below are historical backtest results, not live trading
-              performance.
+              The example fits scaling and ridge regression on the eligible training
+              rows and compares forecast errors with a zero-return baseline on the
+              same test rows.
             </p>
-          </div>
-        </div>
-
-        <div class="container snapshot-list reveal" aria-label="Asset universe">
-          <span>XAUUSD</span>
-          <span>XAGUSD</span>
-          <span>SPX500</span>
-          <span>US100</span>
-          <span>GER40</span>
-          <span>US30</span>
-          <span>BRENT</span>
-          <span>ETHUSD</span>
-          <span>EURUSD</span>
-          <span>NIKKEI225</span>
-          <span>USOIL</span>
-        </div>
-      </section>
-
-      <section class="section-block results-section" id="results" aria-labelledby="results-title">
-        <div class="container">
-          <div class="section-heading reveal">
-            <p class="eyebrow">Backtest Results</p>
-            <h2 id="results-title">Net performance after modeled costs and slippage</h2>
-            <p>
-              The portfolio generated 786 completed trades over the evaluation window.
-              Metrics use 30-minute annualization and include 1.5 bps transaction cost
-              plus 1 bp slippage per unit of turnover.
-            </p>
-          </div>
-
-          <div class="metrics-grid reveal" aria-label="Key performance metrics">
-            <article class="metric-card">
-              <span>Cumulative Return</span>
-              <strong>77.52%</strong>
-            </article>
-            <article class="metric-card">
-              <span>Annualized Return</span>
-              <strong>11.10%</strong>
-            </article>
-            <article class="metric-card">
-              <span>Sharpe Ratio</span>
-              <strong>2.76</strong>
-            </article>
-            <article class="metric-card">
-              <span>Maximum Drawdown</span>
-              <strong>−2.93%</strong>
-            </article>
-            <article class="metric-card">
-              <span>Profit Factor</span>
-              <strong>1.62</strong>
-            </article>
-            <article class="metric-card">
-              <span>Completed Trades</span>
-              <strong>786</strong>
-            </article>
-          </div>
-
-          <div class="chart-grid">
-            <figure class="chart-card chart-card-wide reveal">
-              <img src="assets/systematic-trading-framework/equity_curve.png" alt="Net equity curve for the eleven-asset systematic trading strategy from 2020 to 2026" />
-              <figcaption>Net equity progression across the full eleven-asset portfolio.</figcaption>
-            </figure>
-
-            <figure class="chart-card reveal">
-              <img src="assets/systematic-trading-framework/cumulative_returns.png" alt="Cumulative gross and net portfolio returns" />
-              <figcaption>Gross versus net cumulative returns, keeping implementation drag visible.</figcaption>
-            </figure>
-
-            <figure class="chart-card reveal">
-              <img src="assets/systematic-trading-framework/drawdown_curve.png" alt="Drawdown curve for the eleven-asset strategy" />
-              <figcaption>Portfolio drawdown path; the worst observed drawdown was 2.93%.</figcaption>
-            </figure>
-
-            <figure class="chart-card chart-card-wide reveal">
-              <img src="assets/systematic-trading-framework/monthly_returns.png" alt="Monthly gross and net returns for the strategy" />
-              <figcaption>Monthly gross and net returns used to inspect performance consistency over time.</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section class="section-block" id="robustness" aria-labelledby="robustness-title">
-        <div class="container">
-          <div class="section-heading reveal">
-            <p class="eyebrow">Robustness</p>
-            <h2 id="robustness-title">Cost, latency, gap, and walk-forward stress tests</h2>
-            <p>
-              The strategy remained profitable under doubled and tripled modeled costs,
-              delayed entries, and a gap-penalty scenario. Seven annual walk-forward
-              folds were positive; these checks reduce, but do not eliminate, selection
-              and overfitting risk.
-            </p>
-          </div>
-
-          <div class="table-card reveal">
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">Scenario</th>
-                    <th scope="col">Cumulative return</th>
-                    <th scope="col">Sharpe</th>
-                    <th scope="col">Max drawdown</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Base costs</td>
-                    <td>77.52%</td>
-                    <td>2.76</td>
-                    <td>−2.93%</td>
-                  </tr>
-                  <tr>
-                    <td>2× costs</td>
-                    <td>50.31%</td>
-                    <td>1.95</td>
-                    <td>−3.47%</td>
-                  </tr>
-                  <tr>
-                    <td>3× costs</td>
-                    <td>27.26%</td>
-                    <td>1.14</td>
-                    <td>−4.00%</td>
-                  </tr>
-                  <tr>
-                    <td>1-bar entry delay</td>
-                    <td>53.50%</td>
-                    <td>2.06</td>
-                    <td>−3.69%</td>
-                  </tr>
-                  <tr>
-                    <td>2-bar entry delay</td>
-                    <td>45.34%</td>
-                    <td>1.78</td>
-                    <td>−3.82%</td>
-                  </tr>
-                  <tr>
-                    <td>Gap stress</td>
-                    <td>43.27%</td>
-                    <td>1.70</td>
-                    <td>−3.74%</td>
-                  </tr>
-                </tbody>
-              </table>
+            <div class="project-actions">
+              <a class="project-link" href="https://github.com/AFoivos/systematic_trading_framework/blob/main/DOCUMENTATION.md#first-research-exercise" target="_blank" rel="noreferrer">Read the Worked Example</a>
             </div>
           </div>
-
-          <div class="metrics-grid reveal" aria-label="Walk-forward diagnostics">
-            <article class="metric-card">
-              <span>Positive Folds</span>
-              <strong>7 / 7</strong>
-            </article>
-            <article class="metric-card">
-              <span>Mean Fold Sharpe</span>
-              <strong>2.75</strong>
-            </article>
-            <article class="metric-card">
-              <span>Worst Fold Drawdown</span>
-              <strong>−2.65%</strong>
-            </article>
-          </div>
         </div>
       </section>
 
-      <section class="section-block results-section" id="diagnostics" aria-labelledby="diagnostics-title">
-        <div class="container">
-          <div class="section-heading reveal">
-            <p class="eyebrow">Portfolio Diagnostics</p>
-            <h2 id="diagnostics-title">Costs, rolling P&amp;L, and capital exposure</h2>
-            <p>
-              Modeled costs consumed 22.35% of gross P&amp;L, so cost attribution is
-              treated as a first-class diagnostic. Average gross exposure was 12.39%,
-              with portfolio and asset-group constraints applied when signals overlapped.
-            </p>
-          </div>
-
-          <div class="chart-grid">
-            <figure class="chart-card chart-card-wide reveal">
-              <img src="assets/systematic-trading-framework/rolling_pnl.png" alt="Rolling 48-bar gross and net profit and loss with cost drag" />
-              <figcaption>Rolling 48-bar gross and net P&amp;L with the corresponding cost drag.</figcaption>
-            </figure>
-
-            <figure class="chart-card reveal">
-              <img src="assets/systematic-trading-framework/cumulative_cost_drag.png" alt="Cumulative transaction cost and slippage drag" />
-              <figcaption>Cumulative implementation drag from explicit transaction cost and slippage assumptions.</figcaption>
-            </figure>
-
-            <figure class="chart-card chart-card-wide reveal">
-              <img src="assets/systematic-trading-framework/portfolio_exposures.png" alt="Gross and net exposure of the long-only portfolio" />
-              <figcaption>Gross and net exposure through time; both coincide because the strategy is long-only.</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section class="section-block" id="implementation" aria-labelledby="implementation-title">
+      <section class="section-block" id="quickstart" aria-labelledby="quickstart-title">
         <div class="container two-column reveal">
           <div class="section-heading compact">
-            <p class="eyebrow">Implementation</p>
-            <h2 id="implementation-title">Research controls built into the workflow.</h2>
-          </div>
-          <div class="text-panel">
-            <ul class="info-list">
-              <li>Point-in-time timestamp normalization, duplicate handling, cached dataset snapshots, and persisted data/config hashes.</li>
-              <li>Next-open entries with bar-level high/low barrier resolution and explicit tie-breaking for ambiguous intrabar exits.</li>
-              <li>Asset-specific feature windows and ATR barriers, portfolio exposure constraints, group-level position caps, and an 8% kill switch.</li>
-              <li>Strict deterministic execution with a fixed seed and single-threaded runtime for reproducible experiment artifacts.</li>
-              <li>Automated cost, entry-delay, gap, walk-forward, exposure, turnover, and trade-level diagnostics generated with every run.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="section-block contact-section" id="contact" aria-labelledby="contact-title">
-        <div class="container contact-panel reveal">
-          <div class="section-heading compact">
-            <p class="eyebrow">Repository</p>
-            <h2 id="contact-title">Project source and portfolio navigation</h2>
+            <h2 id="quickstart-title">Quickstart</h2>
             <p>
-              This page presents the latest selected research run from the broader
-              framework. All figures are backtest artifacts and are not investment advice.
+              From the repository root, use a Python 3.11 or 3.12 environment.
+              The script calculates indicators and checks chronological splits
+              on synthetic hourly bars.
             </p>
           </div>
-          <div class="contact-links">
-            <a href="index.html#projects">Portfolio</a>
-            <a href="https://github.com/AFoivos/systematic_trading_framework/tree/main" target="_blank" rel="noreferrer">GitHub Repository</a>
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="terms.html">Terms of Service</a>
-            <a href="mailto:ampatzisfoivos@gmail.com">Email</a>
-          </div>
+          <pre class="quickstart-code"><code>python -m pip install .
+python examples/research_basics.py</code></pre>
         </div>
       </section>
     </main>
