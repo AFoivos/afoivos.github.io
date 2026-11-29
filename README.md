@@ -64,7 +64,7 @@ http://127.0.0.1:8765/
 
 - Email: [ampatzisfoivos@gmail.com](mailto:ampatzisfoivos@gmail.com)
 - Phone: [+30 6936197308](tel:+306936197308)
-- LinkedIn: [linkedin.com/in/foivos-georgios-ampatzis-885bb7213](https://www.linkedin.com/in/foivos-georgios-ampatzis-885bb7213)
+- LinkedIn: [linkedin.com/in/foivos-georgios-ampatzis](https://www.linkedin.com/in/foivos-georgios-ampatzis)
 - GitHub: [github.com/AFoivos](https://github.com/AFoivos)
 
 ## Notes
