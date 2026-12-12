@@ -128,6 +128,52 @@
 
           <div class="projects-grid">
             <article class="project-card project-card-featured reveal">
+              <figure class="project-visual visual-results">
+                <svg viewBox="0 0 440 300" role="img" aria-label="HAR has a lower forecast loss than the best rolling window in all 11 markets">
+                  <line class="zero" x1="412" x2="412" y1="20" y2="266" />
+                  <text x="100" y="38" text-anchor="end">S&amp;P 500</text><line class="interval" x1="125.3" x2="278.5" y1="34" y2="34" /><circle cx="201.9" cy="34" r="4.5" />
+                  <text x="100" y="60" text-anchor="end">Brent oil</text><line class="interval" x1="171.0" x2="303.5" y1="56" y2="56" /><circle cx="237.2" cy="56" r="4.5" />
+                  <text x="100" y="82" text-anchor="end">Bitcoin</text><line class="interval" x1="193.3" x2="318.8" y1="78" y2="78" /><circle cx="256.1" cy="78" r="4.5" />
+                  <text x="100" y="104" text-anchor="end">US oil</text><line class="interval" x1="166.6" x2="352.9" y1="100" y2="100" /><circle cx="259.8" cy="100" r="4.5" />
+                  <text x="100" y="126" text-anchor="end">Nasdaq 100</text><line class="interval" x1="206.7" x2="320.0" y1="122" y2="122" /><circle cx="263.3" cy="122" r="4.5" />
+                  <text x="100" y="148" text-anchor="end">Ethereum</text><line class="interval" x1="204.8" x2="346.0" y1="144" y2="144" /><circle cx="275.4" cy="144" r="4.5" />
+                  <text x="100" y="170" text-anchor="end">EUR/USD</text><line class="interval" x1="256.7" x2="351.2" y1="166" y2="166" /><circle cx="303.9" cy="166" r="4.5" />
+                  <text x="100" y="192" text-anchor="end">UK 100</text><line class="interval" x1="249.9" x2="359.5" y1="188" y2="188" /><circle cx="304.7" cy="188" r="4.5" />
+                  <text x="100" y="214" text-anchor="end">EU 50</text><line class="interval" x1="250.8" x2="362.2" y1="210" y2="210" /><circle cx="306.5" cy="210" r="4.5" />
+                  <text x="100" y="236" text-anchor="end">Silver</text><line class="interval" x1="262.6" x2="363.8" y1="232" y2="232" /><circle cx="313.2" cy="232" r="4.5" />
+                  <text x="100" y="258" text-anchor="end">Gold</text><line class="interval" x1="294.0" x2="358.5" y1="254" y2="254" /><circle cx="326.2" cy="254" r="4.5" />
+                  <text class="caption" x="412" y="288" text-anchor="end">Loss against the best rolling window. Left of the line: HAR is better</text>
+                </svg>
+              </figure>
+              <div class="project-content">
+                <div class="project-meta">
+                  <p class="project-kicker">Quant Research</p>
+                  <div class="tag-list" aria-label="Technology stack">
+                    <span>Python</span>
+                    <span>statsmodels</span>
+                    <span>HAR</span>
+                    <span>GARCH</span>
+                  </div>
+                </div>
+                <h3>Volatility Forecasting Across 11 Markets</h3>
+                <p>
+                  Can a simple model forecast how much a market will move better than
+                  its recent history? I tested it out of sample on currencies, metals,
+                  oil, equity indices and crypto.
+                </p>
+                <ul>
+                  <li>Beat the best of three rolling windows in all 11 markets</li>
+                  <li>Forecast error (RMSE) 6.5% lower on average, better in 9 of 11</li>
+                  <li>Against GARCH the result was mixed, and I found no signal for price direction</li>
+                </ul>
+                <div class="project-actions">
+                  <a class="project-link" href="volatility-forecasting.html">View Project</a>
+                  <a class="project-link" href="https://github.com/AFoivos/volatility-forecasting" target="_blank" rel="noreferrer">View on GitHub</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card project-card-featured reveal">
               <figure class="project-visual visual-research" aria-label="Research workflow">
                 <ol class="research-flow" role="list">
                   <li>Market observations</li>

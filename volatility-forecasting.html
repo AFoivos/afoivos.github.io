@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="HAR, GARCH and rolling-window volatility forecasts compared out of sample across 11 markets, by Foivos Georgios Ampatzis."
+    />
+    <title>Volatility Forecasting | Foivos Georgios Ampatzis</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Project navigation">
+        <a class="nav-logo" href="index.html" aria-label="Back to portfolio home">FGA</a>
+        <div class="nav-actions">
+          <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="volatility-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div class="nav-links" id="volatility-menu">
+            <a href="#overview">Overview</a>
+            <a href="#method">Method</a>
+            <a href="#results">Results</a>
+            <a href="#limits">Limits</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="detail-hero section-block" id="overview" aria-labelledby="project-title">
+        <div class="container detail-hero-grid">
+          <div class="reveal">
+            <a class="back-link" href="index.html#projects">Back to projects</a>
+            <p class="eyebrow">Quant Research</p>
+            <h1 id="project-title">Volatility Forecasting Across 11 Markets</h1>
+            <p class="hero-title">Python | pandas | statsmodels | HAR | GARCH</p>
+            <p class="hero-tagline">
+              Can a simple model that looks at volatility over several time scales
+              beat the usual rolling estimate? And does that help to predict which
+              way the price will move?
+            </p>
+            <div class="hero-actions" aria-label="Project actions">
+              <a class="btn btn-primary" href="https://github.com/AFoivos/volatility-forecasting" target="_blank" rel="noreferrer">View Repository</a>
+              <a class="btn btn-secondary" href="#results">View Results</a>
+            </div>
+          </div>
+
+          <aside class="hero-panel reveal" aria-label="Project snapshot">
+            <p class="panel-label">Project Snapshot</p>
+            <div class="metric-row">
+              <span>Forecasts out of sample</span>
+              <strong>192,649 over 12 to 28 months</strong>
+            </div>
+            <div class="metric-row">
+              <span>Better than the best rolling window</span>
+              <strong>11 of 11 markets</strong>
+            </div>
+            <div class="metric-row">
+              <span>Tests of price direction that passed</span>
+              <strong>0 of 14</strong>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="summary-title">
+        <div class="container two-column reveal">
+          <div class="section-heading compact">
+            <p class="eyebrow">Short Answer</p>
+            <h2 id="summary-title">Yes to the first question, no to the second.</h2>
+          </div>
+          <div class="text-panel">
+            <p>
+              Markets have calm and rough periods, and these last. A HAR model
+              combines recent, medium and long-term volatility in one linear
+              regression. It beat the best of three rolling windows in every market.
+            </p>
+            <p>
+              Knowing how much a price will move did not tell me which way. No price
+              feature passed the tests, so I did not build a trading strategy.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block results-section" id="method" aria-labelledby="method-title">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Method</p>
+            <h2 id="method-title">How the test was set up</h2>
+          </div>
+
+          <div class="process-grid">
+            <article class="process-card reveal">
+              <span>01</span>
+              <h3>Prepare the returns</h3>
+              <p>30-minute bars. Returns across weekends and gaps are left out, and the usual time-of-day pattern is removed.</p>
+            </article>
+            <article class="process-card reveal">
+              <span>02</span>
+              <h3>Forecast the next 48</h3>
+              <p>HAR uses volatility over the last 48, 240 and 960 returns to forecast the next 48. GARCH and rolling windows forecast the same target.</p>
+            </article>
+            <article class="process-card reveal">
+              <span>03</span>
+              <h3>Refit every month</h3>
+              <p>Each month the models learn from past data only. I designed the setup on EUR/USD and applied it unchanged to the other ten markets.</p>
+            </article>
+            <article class="process-card reveal">
+              <span>04</span>
+              <h3>Test the difference</h3>
+              <p>Newey-West errors account for overlapping forecasts. The direction tests are corrected for testing many ideas at once.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" id="results" aria-labelledby="results-title">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Results</p>
+            <h2 id="results-title">Clear against simple estimates, mixed against GARCH</h2>
+            <p>
+              Forecast error (RMSE) was 6.5% lower on average than the best rolling
+              window. It got slightly worse in EU 50 and UK 100.
+            </p>
+          </div>
+
+          <div class="chart-grid">
+            <figure class="chart-card chart-card-wide reveal">
+              <img src="assets/volatility-forecasting/har_vs_benchmarks.png" alt="Difference in QLIKE loss between HAR and the best rolling window, and between HAR and GARCH, with 95 percent intervals for 11 markets" />
+              <figcaption>QLIKE is a loss for volatility forecasts. Lower is better. The best rolling window was picked with hindsight, which favours the benchmark.</figcaption>
+            </figure>
+          </div>
+
+          <div class="table-card reveal">
+            <h3>HAR by market (negative numbers: HAR is better)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Market</th>
+                    <th>QLIKE vs rolling</th>
+                    <th>RMSE vs rolling</th>
+                    <th>QLIKE vs GARCH</th>
+                    <th>p-value vs GARCH</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>S&amp;P 500</td>
+                    <td>−0.081</td>
+                    <td>−8.0%</td>
+                    <td>+0.030</td>
+                    <td>0.019</td>
+                  </tr>
+                  <tr>
+                    <td>Brent oil</td>
+                    <td>−0.067</td>
+                    <td>−9.5%</td>
+                    <td>−0.009</td>
+                    <td>0.383</td>
+                  </tr>
+                  <tr>
+                    <td>Bitcoin</td>
+                    <td>−0.060</td>
+                    <td>−10.4%</td>
+                    <td>−0.013</td>
+                    <td>0.253</td>
+                  </tr>
+                  <tr>
+                    <td>US oil</td>
+                    <td>−0.058</td>
+                    <td>−3.5%</td>
+                    <td>−0.018</td>
+                    <td>0.029</td>
+                  </tr>
+                  <tr>
+                    <td>Nasdaq 100</td>
+                    <td>−0.057</td>
+                    <td>−10.3%</td>
+                    <td>+0.019</td>
+                    <td>0.035</td>
+                  </tr>
+                  <tr>
+                    <td>Ethereum</td>
+                    <td>−0.052</td>
+                    <td>−9.2%</td>
+                    <td>−0.033</td>
+                    <td>&lt;0.001</td>
+                  </tr>
+                  <tr>
+                    <td>EUR/USD</td>
+                    <td>−0.041</td>
+                    <td>−7.2%</td>
+                    <td>−0.020</td>
+                    <td>0.007</td>
+                  </tr>
+                  <tr>
+                    <td>UK 100</td>
+                    <td>−0.041</td>
+                    <td>+1.6%</td>
+                    <td>+0.005</td>
+                    <td>0.557</td>
+                  </tr>
+                  <tr>
+                    <td>EU 50</td>
+                    <td>−0.040</td>
+                    <td>+1.3%</td>
+                    <td>+0.019</td>
+                    <td>0.166</td>
+                  </tr>
+                  <tr>
+                    <td>Silver</td>
+                    <td>−0.038</td>
+                    <td>−8.2%</td>
+                    <td>−0.149</td>
+                    <td>&lt;0.001</td>
+                  </tr>
+                  <tr>
+                    <td>Gold</td>
+                    <td>−0.033</td>
+                    <td>−7.6%</td>
+                    <td>−0.015</td>
+                    <td>0.322</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block results-section" id="limits" aria-labelledby="limits-title">
+        <div class="container two-column reveal">
+          <div class="section-heading compact">
+            <p class="eyebrow">Limits</p>
+            <h2 id="limits-title">What these results do not show</h2>
+          </div>
+          <div class="text-panel">
+            <ul class="info-list">
+              <li>There is no trading profit here. Costs and positions were not studied.</li>
+              <li>The 11 markets are related, so they are not 11 separate confirmations.</li>
+              <li>The original scaling step read the trading hours of future bars. I rebuilt HAR for ten markets with hours known in advance, and it still won in all ten.</li>
+              <li>All data is from the past. A real test needs new data.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="container contact-panel reveal">
+          <div class="section-heading compact">
+            <p class="eyebrow">Repository</p>
+            <h2 id="contact-title">Code, tests and notebooks</h2>
+            <p>
+              The repository has 164 tests and the notebooks with their output.
+              Price files are not included, because I cannot redistribute them.
+            </p>
+          </div>
+          <div class="contact-links">
+            <a href="index.html#projects">Portfolio</a>
+            <a href="https://github.com/AFoivos/volatility-forecasting" target="_blank" rel="noreferrer">GitHub Repository</a>
+            <a href="mailto:ampatzisfoivos@gmail.com">Email</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>&copy; 2026 Foivos Georgios Ampatzis</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -493,6 +493,48 @@ main > .section-block + .section-block {
   padding: 40px;
 }
 
+.visual-results {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.visual-results::before {
+  content: none;
+}
+
+.visual-results svg {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+}
+
+.visual-results text {
+  fill: var(--text);
+  font-size: 12px;
+}
+
+.visual-results .caption {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.visual-results .zero {
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+
+.visual-results .interval {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.visual-results circle {
+  fill: var(--accent);
+  stroke: var(--surface-soft);
+  stroke-width: 2;
+}
+
 .research-flow {
   position: relative;
   display: grid;

@@ -12,11 +12,14 @@ Currently working as a **Data Operations Specialist at Talis A.E.**, focused on 
 
 ## Featured Projects
 
+- [Volatility Forecasting Across 11 Markets](https://github.com/AFoivos/volatility-forecasting)
+  HAR, GARCH and rolling-window forecasts compared out of sample. HAR beat the best rolling window in all 11 markets; 14 tests of price direction found nothing.
+
 - [Systematic Trading Framework](https://github.com/AFoivos/systematic_trading_framework)
   Installable Python library for financial time-series research. Its tools cover observation alignment, feature and target construction, walk-forward evaluation, execution simulation, and portfolio accounting.
 
 - [Ranking Unusual Bank Transactions](https://github.com/AFoivos/Fraud-Detection/tree/main)
-  End-to-end suspicious transaction detection pipeline using data cleaning, preprocessing, EDA, z-score anomaly flagging, Isolation Forest, and RandomForestClassifier.
+  Ranks transactions for review when no fraud labels exist, and compares rules, a rarity score and Isolation Forest on planted anomalies.
 
 - [EUR/USD Analysis & Forecasting Project](https://github.com/AFoivos/Eur.usd_Analysis)
   Financial time-series analysis and forecasting project across H1, H4, and D1 timeframes using feature engineering, swing-point labeling, Random Forest, XGBoost, and LSTM models.
@@ -38,11 +41,12 @@ Currently working as a **Data Operations Specialist at Talis A.E.**, focused on 
 ## Site Structure
 
 - `index.html` - main portfolio content
+- `volatility-forecasting.html` - project page with the method, results by market, and limits
 - `systematic-trading-framework.html` - library overview, worked research example, and installation quickstart
 - `fraud-detection.html` - project page with the method, results, and corrections to the first version
 - `style.css` - responsive styling, theme tokens, project cards, layout rules
 - `script.js` - dark mode toggle, active navigation, minimal reveal-on-scroll behavior
-- `assets/fraud-detection/` - figure used by that page
+- `assets/fraud-detection/`, `assets/volatility-forecasting/` - figures used by the project pages
 
 ## Local Development
 
