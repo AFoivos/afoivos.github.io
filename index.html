@@ -89,7 +89,7 @@
             <p>
               Strong foundation in statistics, probability, optimization, and
               numerical analysis, combined with practical project experience in
-              Python, SQL, Tableau, Spark, time-series modeling, fraud detection,
+              Python, SQL, Tableau, Spark, time-series modeling, anomaly detection,
               and ML system design. Particularly interested in roles spanning Data
               Science, Data Analytics, Machine Learning Engineering, and applied
               quantitative systems.
@@ -175,20 +175,19 @@
                   <div class="tag-list" aria-label="Technology stack">
                     <span>Python</span>
                     <span>Isolation Forest</span>
-                    <span>Random Forest</span>
+                    <span>scikit-learn</span>
                   </div>
                 </div>
-                <h3>Bank Fraud Detection</h3>
+                <h3>Ranking Unusual Bank Transactions</h3>
                 <p>
-                  Built an end-to-end suspicious transaction detection pipeline
-                  combining cleaning, preprocessing, EDA, statistical rules,
-                  unsupervised anomaly detection, and supervised machine learning.
+                  Ranks transactions for manual review when no fraud labels exist,
+                  and compares simple rules with Isolation Forest.
                 </p>
                 <ul>
-                  <li>Processed and analyzed 2,512 transaction records</li>
-                  <li>Engineered behavioral and risk-related features from transaction and account-level data</li>
-                  <li>Applied z-score anomaly flagging, Isolation Forest, and RandomForestClassifier</li>
-                  <li>Produced an anomaly-focused output dataset with 947 flagged suspicious transactions</li>
+                  <li>Learns from nine months and scores only later transactions</li>
+                  <li>Measures each method with planted anomalies, repeated 200 times</li>
+                  <li>Best method found 79% of them in the top 50, against 8% at random</li>
+                  <li>Rebuilt to correct errors in the first version, all documented</li>
                 </ul>
                 <div class="project-actions">
                   <a class="project-link project-link-primary" href="fraud-detection.html">More Info</a>
