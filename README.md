@@ -31,9 +31,8 @@ At **Talis A.E.** I work as a Data Operations Specialist and build Python tools 
 
 - **Frontend:** HTML, CSS, minimal JavaScript
 - **Design:** responsive light theme, optional dark mode, sticky navigation, active section highlighting
-- **Data / ML focus:** Python, SQL, pandas, NumPy, scikit-learn, Random Forest, XGBoost, Isolation Forest, LSTM
-- **BI / Big Data:** Tableau, Power BI, Spark, PySpark
-- **Tools:** Jupyter Notebooks, VS Code, Git, Docker
+- **Data work shown here:** Python, pandas, NumPy, scikit-learn, statsmodels, SQL, Tableau
+- **Tools:** Git, Docker, Jupyter
 
 ## Site Structure
 
