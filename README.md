@@ -6,9 +6,9 @@ Live site: [afoivos.github.io](https://afoivos.github.io)
 
 ## Profile
 
-Applied Mathematics graduate and data professional with experience across data operations, analytics, machine learning, business intelligence, anomaly detection, forecasting, and quantitative research workflows.
+Applied mathematician working on time-series forecasting and market risk in Python. I test models on unseen data against simple benchmarks, and I also report what did not work.
 
-Currently working as a **Data Operations Specialist at Talis A.E.**, focused on organizing and managing company data across operational processes, reports, files, and business-critical records.
+At **Talis A.E.** I work as a Data Operations Specialist and build Python tools that replace manual work. I am looking for a junior quant or data science role.
 
 ## Featured Projects
 
