@@ -1,6 +1,6 @@
 # Foivos Georgios Ampatzis - Portfolio
 
-Personal portfolio website for **Foivos Georgios Ampatzis**, a Data Scientist / ML Engineer based in Thessaloniki, Greece.
+Personal portfolio website for **Foivos Georgios Ampatzis**, a Quantitative Analyst and Data Scientist based in Thessaloniki, Greece.
 
 Live site: [afoivos.github.io](https://afoivos.github.io)
 
