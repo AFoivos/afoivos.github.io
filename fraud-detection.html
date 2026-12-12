@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Ranking unusual bank transactions without fraud labels, by Foivos Georgios Ampatzis."
+      content="Finding rare fraud in card transactions, tested on later data, by Foivos Georgios Ampatzis."
     />
-    <title>Unusual Bank Transactions | Foivos Georgios Ampatzis</title>
+    <title>Card Fraud Detection | Foivos Georgios Ampatzis</title>
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
   </head>
@@ -25,7 +25,7 @@
             <a href="#overview">Overview</a>
             <a href="#method">Method</a>
             <a href="#results">Results</a>
-            <a href="#corrections">Corrections</a>
+            <a href="#limits">Limits</a>
             <a href="#contact">Contact</a>
           </div>
         </div>
@@ -37,15 +37,15 @@
         <div class="container detail-hero-grid">
           <div class="reveal">
             <a class="back-link" href="index.html#projects">Back to projects</a>
-            <p class="eyebrow">Anomaly Detection</p>
-            <h1 id="project-title">Ranking Unusual Bank Transactions</h1>
-            <p class="hero-title">Python | pandas | scikit-learn | Isolation Forest</p>
+            <p class="eyebrow">Machine Learning</p>
+            <h1 id="project-title">Card Fraud Detection</h1>
+            <p class="hero-title">Python | pandas | scikit-learn</p>
             <p class="hero-tagline">
-              Which transactions should a reviewer look at first, when nobody has
-              told you which ones were fraud?
+              Can a model trained on older card transactions find the fraud in
+              newer ones, when fewer than 2 in 1,000 are fraud?
             </p>
             <div class="hero-actions" aria-label="Project actions">
-              <a class="btn btn-primary" href="https://github.com/AFoivos/Fraud-Detection/tree/main" target="_blank" rel="noreferrer">View Repository</a>
+              <a class="btn btn-primary" href="https://github.com/AFoivos/card-fraud-detection" target="_blank" rel="noreferrer">View Repository</a>
               <a class="btn btn-secondary" href="#results">View Results</a>
             </div>
           </div>
@@ -54,15 +54,15 @@
             <p class="panel-label">Project Snapshot</p>
             <div class="metric-row">
               <span>Data</span>
-              <strong>2,512 simulated transactions</strong>
+              <strong>284,807 real transactions, 492 frauds</strong>
             </div>
             <div class="metric-row">
-              <span>Fraud labels</span>
-              <strong>None</strong>
+              <span>Tested on</span>
+              <strong>56,746 later transactions, 74 frauds</strong>
             </div>
             <div class="metric-row">
-              <span>Planted anomalies in the top 50</span>
-              <strong>79% with the best method</strong>
+              <span>Found in the 100 most suspicious</span>
+              <strong>58 of 74 frauds (78%)</strong>
             </div>
           </aside>
         </div>
@@ -71,18 +71,17 @@
       <section class="section-block" aria-labelledby="summary-title">
         <div class="container two-column reveal">
           <div class="section-heading compact">
-            <p class="eyebrow">Project Summary</p>
-            <h2 id="summary-title">A review list, not a fraud detector.</h2>
+            <p class="eyebrow">Short Answer</p>
+            <h2 id="summary-title">Yes, most of it.</h2>
           </div>
           <div class="text-panel">
             <p>
-              The data has no column that says which transactions were fraud, so
-              the project does not claim to detect it. It ranks transactions from
-              most to least unusual and gives a reason when a rule is broken.
+              A review team cannot check 57 thousand transactions. The model puts
+              them in order, so the team can start with the most suspicious.
             </p>
             <p>
-              To compare methods without labels, I changed random transactions in
-              four known ways and counted how many reached the top of each list.
+              I do not report accuracy. A model that never finds fraud would be
+              99.9% accurate here.
             </p>
           </div>
         </div>
@@ -92,29 +91,29 @@
         <div class="container">
           <div class="section-heading reveal">
             <p class="eyebrow">Method</p>
-            <h2 id="method-title">From raw file to ranked list</h2>
+            <h2 id="method-title">How the test was set up</h2>
           </div>
 
           <div class="process-grid">
             <article class="process-card reveal">
               <span>01</span>
-              <h3>Check the data</h3>
-              <p>Real dates and original units. A test showed that the account number says nothing about the customer, so no customer-habit features were built.</p>
+              <h3>Split by time</h3>
+              <p>The oldest 60% trains the models, the next 20% is for choices and the newest 20% is the test.</p>
             </article>
             <article class="process-card reveal">
               <span>02</span>
-              <h3>Split by time</h3>
-              <p>Learn what is normal from January to September 2023 and score only later transactions.</p>
+              <h3>Compare two models</h3>
+              <p>Logistic regression and gradient boosting, with six settings each, chosen before the test.</p>
             </article>
             <article class="process-card reveal">
               <span>03</span>
-              <h3>Rank three ways</h3>
-              <p>Four readable rules, a score for how rare each value is, and Isolation Forest.</p>
+              <h3>Count what is found</h3>
+              <p>PR-AUC, and the share of frauds among the transactions that are reviewed first.</p>
             </article>
             <article class="process-card reveal">
               <span>04</span>
-              <h3>Plant and search</h3>
-              <p>Hide 20 known anomalies, count those in the top 50, and repeat 200 times.</p>
+              <h3>Include the cost</h3>
+              <p>A missed fraud costs its amount and every review has a price. I tried six prices, because the data has none.</p>
             </article>
           </div>
         </div>
@@ -124,39 +123,35 @@
         <div class="container">
           <div class="section-heading reveal">
             <p class="eyebrow">Results</p>
-            <h2 id="results-title">No method wins everywhere</h2>
+            <h2 id="results-title">The simple model was hard to beat</h2>
             <p>
-              The simple rarity score did best overall, but found only 31% of the
-              repeated logins. Isolation Forest found 88% of them and missed most
-              of the large amounts.
+              Gradient boosting had a higher PR-AUC on the test, 0.784 against
+              0.747. The 95% interval of the difference is -0.02 to 0.09, so this
+              data cannot say which model is better.
             </p>
           </div>
 
           <div class="chart-grid">
             <figure class="chart-card chart-card-wide reveal">
-              <img src="assets/fraud-detection/planted_recall.png" alt="Share of planted anomalies found in the top 50 by five methods, for four patterns and overall" />
-              <figcaption>I chose the four patterns, so this compares methods on them and does not measure real fraud.</figcaption>
+              <img src="assets/fraud-detection/reviews.png" alt="Share of frauds found as more transactions are reviewed, for logistic regression and gradient boosting. Both find about 78 percent after 100 reviews and 86 percent after 500" />
+              <figcaption>Reviewing 100 transactions at random would find almost none of the 74 frauds.</figcaption>
             </figure>
           </div>
         </div>
       </section>
 
-      <section class="section-block results-section" id="corrections" aria-labelledby="corrections-title">
+      <section class="section-block results-section" id="limits" aria-labelledby="limits-title">
         <div class="container two-column reveal">
           <div class="section-heading compact">
-            <p class="eyebrow">Corrections</p>
-            <h2 id="corrections-title">What was wrong in the first version</h2>
+            <p class="eyebrow">Limits</p>
+            <h2 id="limits-title">What these results do not show</h2>
           </div>
           <div class="text-panel">
-            <p>
-              The 2025 version reported 100% accuracy. That result was
-              meaningless, so I rebuilt the project.
-            </p>
             <ul class="info-list">
-              <li>A date swap turned a year of transactions into six minutes. The real dates are back.</li>
-              <li>Amount and balance were compared after scaling, so 731 transactions were flagged when 119 should have been.</li>
-              <li>The model predicted a label made from its own inputs. It was removed.</li>
-              <li>Both data mistakes now have a test.</li>
+              <li>The data covers two days and the test less than eight hours.</li>
+              <li>With 74 frauds in the test, the uncertainty is large.</li>
+              <li>There is no customer id, so the model cannot learn what is normal for each customer.</li>
+              <li>In practice the fraud label arrives days later. Here it is known at once.</li>
             </ul>
           </div>
         </div>
@@ -166,15 +161,15 @@
         <div class="container contact-panel reveal">
           <div class="section-heading compact">
             <p class="eyebrow">Repository</p>
-            <h2 id="contact-title">Project source and portfolio navigation</h2>
+            <h2 id="contact-title">Code, tests and notebook</h2>
             <p>
-              The repository has the code, the tests, the notebook with its output,
-              and the list a reviewer would receive.
+              The repository has the code, 12 tests and the notebook with its
+              output. The data is public and the README has the link.
             </p>
           </div>
           <div class="contact-links">
             <a href="index.html#projects">Portfolio</a>
-            <a href="https://github.com/AFoivos/Fraud-Detection/tree/main" target="_blank" rel="noreferrer">GitHub Repository</a>
+            <a href="https://github.com/AFoivos/card-fraud-detection" target="_blank" rel="noreferrer">GitHub Repository</a>
             <a href="mailto:ampatzisfoivos@gmail.com">Email</a>
           </div>
         </div>

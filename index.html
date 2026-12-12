@@ -118,7 +118,7 @@
             <p>
               Selected public and private projects built end to end, with emphasis
               on reproducible workflows, model evaluation, operational data systems,
-              forecasting, anomaly detection, and quantitative research.
+              forecasting, fraud detection, and quantitative research.
             </p>
           </div>
 
@@ -203,38 +203,36 @@
 
             <article class="project-card reveal">
               <figure class="project-visual visual-results">
-                <svg viewBox="0 0 440 240" role="img" aria-label="Share of planted anomalies found in the top 50: tail score 79%, largest amounts 59%, Isolation Forest 54%, rules 53%, random 8%">
-                  <text x="130" y="45" text-anchor="end">Tail score</text><rect x="142" y="30" width="198" height="22" rx="3" /><text x="348" y="45">79%</text>
-                  <text x="130" y="81" text-anchor="end">Largest amounts</text><rect x="142" y="66" width="148" height="22" rx="3" /><text x="298" y="81">59%</text>
-                  <text x="130" y="117" text-anchor="end">Isolation Forest</text><rect x="142" y="102" width="135" height="22" rx="3" /><text x="285" y="117">54%</text>
-                  <text x="130" y="153" text-anchor="end">Rules</text><rect x="142" y="138" width="132" height="22" rx="3" /><text x="282" y="153">53%</text>
-                  <text x="130" y="189" text-anchor="end">Random</text><rect x="142" y="174" width="20" height="22" rx="3" /><text x="170" y="189">8%</text>
-                  <text class="caption" x="412" y="230" text-anchor="end">Planted anomalies found in the 50 highest scores</text>
+                <svg viewBox="0 0 440 240" role="img" aria-label="Share of frauds found by number of transactions reviewed: 50 reviews 65%, 100 reviews 78%, 200 reviews 84%, 500 reviews 86%">
+                  <text x="130" y="51" text-anchor="end">50 reviews</text><rect x="142" y="36" width="162" height="22" rx="3" /><text x="312" y="51">65%</text>
+                  <text x="130" y="93" text-anchor="end">100 reviews</text><rect x="142" y="78" width="195" height="22" rx="3" /><text x="345" y="93">78%</text>
+                  <text x="130" y="135" text-anchor="end">200 reviews</text><rect x="142" y="120" width="210" height="22" rx="3" /><text x="360" y="135">84%</text>
+                  <text x="130" y="177" text-anchor="end">500 reviews</text><rect x="142" y="162" width="215" height="22" rx="3" /><text x="365" y="177">86%</text>
+                  <text class="caption" x="412" y="230" text-anchor="end">Frauds found, out of 74 in 56,746 transactions</text>
                 </svg>
               </figure>
               <div class="project-content">
                 <div class="project-meta">
-                  <p class="project-kicker">Anomaly Detection</p>
+                  <p class="project-kicker">Machine Learning</p>
                   <div class="tag-list" aria-label="Technology stack">
                     <span>Python</span>
-                    <span>Isolation Forest</span>
                     <span>scikit-learn</span>
+                    <span>Imbalanced data</span>
                   </div>
                 </div>
-                <h3>Ranking Unusual Bank Transactions</h3>
+                <h3>Card Fraud Detection</h3>
                 <p>
-                  Ranks transactions for manual review when no fraud labels exist,
-                  and compares simple rules with Isolation Forest.
+                  Finds rare fraud in real card transactions. Trained on older
+                  transactions and tested on newer ones.
                 </p>
                 <ul>
-                  <li>Learns from nine months and scores only later transactions</li>
-                  <li>Measures each method with planted anomalies, repeated 200 times</li>
-                  <li>Best method found 79% of them in the top 50, against 8% at random</li>
-                  <li>Rebuilt to correct errors in the first version, all documented</li>
+                  <li>Reviewing the 100 most suspicious finds 58 of 74 frauds (78%)</li>
+                  <li>Only 0.13% of the tested transactions are fraud</li>
+                  <li>Logistic regression and gradient boosting were too close to call</li>
                 </ul>
                 <div class="project-actions">
                   <a class="project-link project-link-primary" href="fraud-detection.html">More Info</a>
-                  <a class="project-link" href="https://github.com/AFoivos/Fraud-Detection/tree/main" target="_blank" rel="noreferrer">View on GitHub</a>
+                  <a class="project-link" href="https://github.com/AFoivos/card-fraud-detection" target="_blank" rel="noreferrer">View on GitHub</a>
                 </div>
               </div>
             </article>

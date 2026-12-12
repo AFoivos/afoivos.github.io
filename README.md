@@ -18,8 +18,8 @@ At **Talis A.E.** I work as a Data Operations Specialist and build Python tools 
 - [Systematic Trading Framework](https://github.com/AFoivos/systematic_trading_framework)
   Installable Python library for financial time-series research. Its tools cover observation alignment, feature and target construction, walk-forward evaluation, execution simulation, and portfolio accounting.
 
-- [Ranking Unusual Bank Transactions](https://github.com/AFoivos/Fraud-Detection/tree/main)
-  Ranks transactions for review when no fraud labels exist, and compares rules, a rarity score and Isolation Forest on planted anomalies.
+- [Card Fraud Detection](https://github.com/AFoivos/card-fraud-detection)
+  Trained on older card transactions and tested on newer ones. The 100 most suspicious contain 58 of the 74 frauds.
 
 - AF CRM + Document Manager
   Private business project for CRM, document processing, operational data workflows, dashboards, API-driven CRUD operations, role-based access, and email process support.
@@ -39,7 +39,7 @@ At **Talis A.E.** I work as a Data Operations Specialist and build Python tools 
 - `index.html` - main portfolio content
 - `volatility-forecasting.html` - project page with the method, results by market, and limits
 - `systematic-trading-framework.html` - library overview, worked research example, and installation quickstart
-- `fraud-detection.html` - project page with the method, results, and corrections to the first version
+- `fraud-detection.html` - project page with the method, results, and limits
 - `style.css` - responsive styling, theme tokens, project cards, layout rules
 - `script.js` - dark mode toggle, active navigation, minimal reveal-on-scroll behavior
 - `assets/fraud-detection/`, `assets/volatility-forecasting/` - figures used by the project pages
