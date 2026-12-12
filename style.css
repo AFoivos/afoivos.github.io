@@ -509,6 +509,10 @@ main > .section-block + .section-block {
   height: auto;
 }
 
+.project-card:not(.project-card-featured) .visual-results svg {
+  max-width: 380px;
+}
+
 .visual-results text {
   fill: var(--text);
   font-size: 12px;
@@ -527,6 +531,10 @@ main > .section-block + .section-block {
 .visual-results .interval {
   stroke: var(--accent);
   stroke-width: 2;
+}
+
+.visual-results rect {
+  fill: var(--accent);
 }
 
 .visual-results circle {
@@ -567,169 +575,6 @@ main > .section-block + .section-block {
   border-bottom: 2px solid var(--accent);
   content: "";
   transform: translateX(-50%) rotate(45deg);
-}
-
-.plot-axis {
-  position: absolute;
-  background: var(--line-strong);
-}
-
-.x-axis {
-  right: 38px;
-  bottom: 48px;
-  left: 38px;
-  height: 1px;
-}
-
-.y-axis {
-  top: 38px;
-  bottom: 48px;
-  left: 48px;
-  width: 1px;
-}
-
-.plot-line {
-  position: absolute;
-  height: 2px;
-  border-radius: 8px;
-  background: var(--accent);
-  transform-origin: left center;
-}
-
-.line-a {
-  width: 46%;
-  top: 48%;
-  left: 18%;
-  transform: rotate(-12deg);
-}
-
-.line-b {
-  width: 34%;
-  top: 56%;
-  left: 46%;
-  transform: rotate(18deg);
-}
-
-.line-c {
-  width: 38%;
-  top: 42%;
-  left: 44%;
-  border-top: 2px dashed var(--accent);
-  background: transparent;
-  transform: rotate(8deg);
-}
-
-.plot-dot {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  border: 2px solid var(--accent);
-  border-radius: 999px;
-  background: var(--surface);
-}
-
-.dot-a {
-  top: 42%;
-  left: 42%;
-}
-
-.dot-b {
-  top: 60%;
-  left: 73%;
-}
-
-.bar {
-  position: absolute;
-  bottom: 49px;
-  width: 28px;
-  border: 1px solid var(--accent);
-  border-radius: 6px 6px 0 0;
-  background: var(--accent-soft);
-}
-
-.bar-one {
-  left: 26%;
-  height: 70px;
-}
-
-.bar-two {
-  left: 39%;
-  height: 112px;
-}
-
-.bar-three {
-  left: 52%;
-  height: 46px;
-}
-
-.bar-four {
-  left: 65%;
-  height: 136px;
-}
-
-.forecast-band {
-  position: absolute;
-  top: 38%;
-  right: 18%;
-  width: 24%;
-  height: 48px;
-  border: 1px dashed var(--accent);
-  border-radius: 8px;
-  background: var(--accent-soft);
-}
-
-.panel-grid {
-  position: absolute;
-  top: 52px;
-  right: 48px;
-  bottom: 64px;
-  left: 48px;
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
-}
-
-.panel-grid::before,
-.panel-grid::after {
-  position: absolute;
-  background: var(--line);
-  content: "";
-}
-
-.panel-grid::before {
-  top: 0;
-  bottom: 0;
-  left: 34%;
-  width: 1px;
-}
-
-.panel-grid::after {
-  top: 44%;
-  right: 0;
-  left: 0;
-  height: 1px;
-}
-
-.panel-row {
-  position: absolute;
-  left: 56px;
-  height: 8px;
-  border-radius: 8px;
-  background: var(--accent);
-}
-
-.row-one {
-  top: 74px;
-  width: 22%;
-}
-
-.row-two {
-  top: 108px;
-  width: 28%;
-}
-
-.row-three {
-  top: 142px;
-  width: 18%;
 }
 
 .project-content {
