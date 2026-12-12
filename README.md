@@ -21,9 +21,6 @@ Currently working as a **Data Operations Specialist at Talis A.E.**, focused on 
 - [Ranking Unusual Bank Transactions](https://github.com/AFoivos/Fraud-Detection/tree/main)
   Ranks transactions for review when no fraud labels exist, and compares rules, a rarity score and Isolation Forest on planted anomalies.
 
-- [EUR/USD Analysis & Forecasting Project](https://github.com/AFoivos/Eur.usd_Analysis)
-  Financial time-series analysis and forecasting project across H1, H4, and D1 timeframes using feature engineering, swing-point labeling, Random Forest, XGBoost, and LSTM models.
-
 - AF CRM + Document Manager
   Private business project for CRM, document processing, operational data workflows, dashboards, API-driven CRUD operations, role-based access, and email process support.
 
