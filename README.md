@@ -6,9 +6,13 @@ Live site: [afoivos.github.io](https://afoivos.github.io)
 
 ## Profile
 
-Applied mathematician who builds forecasting and risk models in Python and tests them on data they have never seen. My volatility model beat the best rolling benchmark in all 11 markets I tested (QLIKE). I also report what did not work.
+I studied Applied Mathematics at the University of Crete. I build models that forecast risk, and tools that save people time.
 
-At **Talis A.E.** I work as a Data Operations Specialist and build tools people use: my mailing tool replaced manual mailings at three companies. I explain results in plain language. I am looking for a junior quant or data science role.
+My volatility model beat the best rolling benchmark in all 11 markets I tested (QLIKE). I also write down what failed: none of my 14 tests of price direction held up.
+
+At **Talis A.E.**, I built a tool that matches people with their documents and emails them. It replaced manual mailings at three companies.
+
+I'm looking for a junior quant or data science role.
 
 ## Featured Projects
 
