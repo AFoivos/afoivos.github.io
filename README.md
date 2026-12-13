@@ -21,6 +21,9 @@ At **Talis A.E.** I work as a Data Operations Specialist and build tools people 
 - [Card Fraud Detection](https://github.com/AFoivos/card-fraud-detection)
   Trained on older card transactions and tested on newer ones. The 100 most suspicious contain 58 of the 74 frauds.
 
+- [AF Mailer](https://github.com/AFoivos/FA_Mailer)
+  Windows desktop tool that sends each person in an Excel list a personalised email with their own documents. Three companies use it in place of manual mailings.
+
 - AF CRM + Document Manager
   Private business project for CRM, document processing, operational data workflows, dashboards, API-driven CRUD operations, role-based access, and email process support.
 
