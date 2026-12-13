@@ -6,9 +6,9 @@ Live site: [afoivos.github.io](https://afoivos.github.io)
 
 ## Profile
 
-Applied mathematician working on time-series forecasting and market risk in Python. I test models on unseen data against simple benchmarks, and I also report what did not work.
+Applied mathematician who builds forecasting and risk models in Python and tests them on data they have never seen. My volatility model beat the best rolling benchmark in all 11 markets I tested (QLIKE). I also report what did not work.
 
-At **Talis A.E.** I work as a Data Operations Specialist and build Python tools that replace manual work. I am looking for a junior quant or data science role.
+At **Talis A.E.** I work as a Data Operations Specialist and build tools people use: my mailing tool replaced manual mailings at three companies. I explain results in plain language. I am looking for a junior quant or data science role.
 
 ## Featured Projects
 
